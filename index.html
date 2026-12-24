@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>DHOOP — Sunglasses Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#fff3e2;--ink:#1d1026;--mut:#6d5a70;--card:#fffaf2;--line:#1d1026;--sun:#ff7a1a;--pink:#ff2e7e;--vio:#5b2ee5;--teal:#00b8a9;--yel:#ffc400}
+@media(prefers-color-scheme:dark){:root{--bg:#160b21;--ink:#fff3e2;--mut:#c9b3cf;--card:#221233;--line:#fff3e2}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button{font:inherit;cursor:pointer;min-height:40px}img{display:block;max-width:100%}
+.ticker{background:#1d1026;color:#ffc400;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;gap:12px;flex-wrap:wrap}
+.logo{font-family:Anton;font-size:34px;letter-spacing:.04em}.logo b{color:var(--pink)}
+nav .links{display:flex;gap:6px;flex-wrap:wrap}nav a{color:inherit;text-decoration:none;font-weight:700;padding:10px 12px;border-radius:999px}nav a:hover{background:var(--yel);color:#1d1026}
+.bagbtn{background:var(--ink);color:var(--bg);border:2px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;box-shadow:4px 4px 0 var(--pink)}
+.hero{position:relative;margin:0 3vw;border:3px solid var(--line);border-radius:36px;overflow:hidden;min-height:82vh;display:flex;align-items:flex-end;box-shadow:10px 10px 0 var(--sun)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(91,46,229,.25),transparent 40%,rgba(29,16,38,.78));pointer-events:none}
+.hero .in{position:relative;padding:34px 5vw 40px;color:#fff;width:100%}
+.hero .tag{display:inline-block;background:var(--yel);color:#1d1026;font-weight:800;padding:7px 14px;border-radius:999px;transform:rotate(-2deg);border:2px solid #1d1026}
+h1{font-family:Anton;font-size:clamp(58px,13vw,168px);line-height:.88;margin:16px 0 8px;text-transform:uppercase;text-shadow:5px 5px 0 var(--pink)}
+h1 span{color:transparent;-webkit-text-stroke:3px #fff;text-shadow:none}
+.hero p{max-width:520px;font-size:18px;line-height:1.5;margin:0 0 22px}
+.cta{background:var(--pink);color:#fff;border:3px solid #1d1026;border-radius:999px;padding:15px 30px;font-weight:800;font-size:17px;box-shadow:5px 5px 0 #1d1026;text-decoration:none;display:inline-block}
+.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #1d1026}
+.sunbadge{position:absolute;top:26px;right:26px;width:118px;height:118px;color:#1d1026;animation:spin 14s linear infinite;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tintbar{position:relative;margin-top:26px;background:rgba(255,243,226,.94);color:#1d1026;border:3px solid #1d1026;border-radius:20px;padding:16px 18px;max-width:560px}
+.tintbar label{font-weight:800;display:flex;justify-content:space-between;gap:10px}
+input[type=range]{width:100%;accent-color:var(--pink);height:36px}
+section{padding:76px 5vw 10px;max-width:1280px;margin:auto}
+h2{font-family:Anton;font-size:clamp(38px,7vw,76px);line-height:.95;text-transform:uppercase;margin:0 0 10px}
+h2 i{font-style:normal;color:var(--pink)} .sub{color:var(--mut);font-size:17px;max-width:620px;line-height:1.55}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.filters button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:800}
+.filters button.on{background:var(--vio);color:#fff;box-shadow:4px 4px 0 var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .25s}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1deg)}
+.card:hover{transform:rotate(0) translateY(-6px)}
+.card .ph{aspect-ratio:4/3;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .ph img{transform:scale(1.07)}
+.card .bd{padding:18px}.card h3{margin:0 0 4px;font-size:21px}.card .st{color:var(--mut);font-size:14px}
+.price{font-family:Anton;font-size:26px;margin:12px 0}.price s{font-size:16px;color:var(--mut);font-family:Archivo}
+.add{width:100%;background:var(--sun);border:2px solid #1d1026;color:#1d1026;border-radius:14px;padding:13px;font-weight:800;box-shadow:4px 4px 0 #1d1026}
+.add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1d1026}
+.lab{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;background:#1d1026;color:#fff3e2;border:3px solid var(--line);border-radius:36px;padding:30px;box-shadow:10px 10px 0 var(--teal)}
+.lab img{border-radius:24px;aspect-ratio:4/3;width:100%;object-fit:cover;transition:filter .35s}
+.swatches{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.sw{width:56px;height:56px;border-radius:50%;border:3px solid #fff3e2;padding:0}.sw.on{outline:4px solid var(--yel);outline-offset:3px}
+.lab .name{font-family:Anton;font-size:34px;text-transform:uppercase}
+.quiz{background:var(--yel);color:#1d1026;border:3px solid #1d1026;border-radius:36px;padding:34px;box-shadow:10px 10px 0 var(--pink)}
+.quiz h2{color:#1d1026}.quiz .sub{color:#4d3a12}
+.opts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.opts button{background:#fffaf2;border:3px solid #1d1026;border-radius:16px;padding:14px 22px;font-weight:800;box-shadow:4px 4px 0 #1d1026}
+.result{margin-top:22px;background:#1d1026;color:#fff3e2;border-radius:20px;padding:22px;display:none}
+.result.show{display:block}.result b{font-family:Anton;font-size:30px;text-transform:uppercase;color:var(--yel)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:30px 0 70px}
+.perk{border:3px solid var(--line);border-radius:24px;padding:24px;background:var(--card)}
+.perk .n{font-family:Anton;font-size:44px;color:var(--teal)}.perk h3{margin:6px 0}.perk p{color:var(--mut);line-height:1.5;margin:0}
+footer{background:#1d1026;color:#fff3e2;padding:56px 5vw calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:40px}
+footer .big{font-family:Anton;font-size:clamp(44px,10vw,120px);line-height:.9;text-transform:uppercase}footer .big span{color:var(--sun)}
+footer p{color:#c9b3cf;line-height:1.6}
+.drawer{position:fixed;inset:0;background:rgba(20,8,30,.6);display:none;z-index:50}.drawer.open{display:block}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(420px,92vw);background:var(--bg);color:var(--ink);padding:24px;overflow:auto;border-left:3px solid var(--line)}
+.panel h3{font-family:Anton;font-size:32px;margin:0;text-transform:uppercase}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:2px dashed var(--mut);padding:14px 0}
+.qty{display:flex;gap:8px;align-items:center}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800}
+.total{font-family:Anton;font-size:30px;display:flex;justify-content:space-between;margin:20px 0}
+.order{width:100%;background:var(--pink);color:#fff;border:3px solid #1d1026;border-radius:16px;padding:16px;font-weight:800;font-size:17px}
+.close{background:none;border:none;font-size:28px;color:inherit;float:right}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#1d1026;color:#ffc400;font-weight:800;padding:14px 24px;border-radius:999px;border:2px solid #ffc400;transition:transform .35s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.lab{grid-template-columns:1fr;padding:20px}.sunbadge{width:84px;height:84px}.hero{min-height:78vh}section{padding-top:54px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="ticker"><div>UV400 PROTECTION ✦ FREE DELIVERY OVER RS 4,999 ✦ 7-DAY EASY EXCHANGE ✦ COD AVAILABLE ✦ UV400 PROTECTION ✦ FREE DELIVERY OVER RS 4,999 ✦ 7-DAY EASY EXCHANGE ✦ COD AVAILABLE ✦&nbsp;</div></div>
+<nav><div class="logo">DHOOP<b>.</b></div>
+<div class="links"><a href="#shop">Shop</a><a href="#lab">Lens Lab</a><a href="#finder">Face Finder</a></div>
+<button class="bagbtn" id="openBag">Bag (<span id="count">0</span>)</button></nav>
+
+<header class="hero">
+<img class="bg" id="heroImg" src="assets/img1.jpg" alt="Person wearing sunglasses at the beach during golden sunset">
+<div class="shade"></div>
+<svg class="sunbadge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#ffc400" stroke="#1d1026" stroke-width="3"/><defs><path id="cir" d="M60,18 a42,42 0 1,1 -0.1,0"/></defs><text font-size="12.5" font-weight="800" letter-spacing="2.5"><textPath href="#cir">SEE THE SUN • OWN THE LOOK • </textPath></text><circle cx="60" cy="60" r="17" fill="#ff7a1a" stroke="#1d1026" stroke-width="3"/></svg>
+<div class="in">
+<span class="tag">Summer Drop ’26 — 5 frames only</span>
+<h1>Shade<br><span>your</span> story</h1>
+<p>Bold frames, polarised UV400 lenses, prices that don't sting. Drag the tint slider and feel the lens before you buy it.</p>
+<a class="cta" href="#shop">Shop the drop ↓</a>
+<div class="tintbar"><label>Lens tint simulator <span id="tintVal">35%</span></label>
+<input type="range" id="tint" min="0" max="85" value="35" aria-label="Lens tint darkness"></div>
+</div></header>
+
+<section id="shop"><h2>The <i>drop</i></h2><p class="sub">Five frames. No filler. Every pair ships with a hard case, microfibre cloth and UV400 polarised lenses.</p>
+<div class="filters" id="filters">
+<button class="on" data-f="all">All frames</button><button data-f="aviator">Aviator</button><button data-f="round">Round</button><button data-f="bold">Bold</button>
+</div><div class="grid" id="grid"></div></section>
+
+<section id="lab"><div class="lab">
+<img id="labImg" src="assets/img2.jpg" alt="Round sunglasses with blue lenses on draped colourful fabric">
+<div><h2>Lens <i>lab</i></h2><p style="color:#c9b3cf;line-height:1.55">Tap a tint to preview it on the frame. Same UV400 protection, five different moods.</p>
+<div class="swatches" id="swatches"></div>
+<div class="name" id="tintName">Ocean Blue</div><p id="tintDesc" style="color:#c9b3cf;line-height:1.55">Cool contrast for bright roads and beach days.</p></div>
+</div></section>
+
+<section id="finder"><div class="quiz">
+<h2>Face-shape finder</h2><p class="sub" id="qText">Question 1 of 3 — Your face shape feels closest to…</p>
+<div class="opts" id="opts"></div>
+<div class="result" id="result"></div>
+</div></section>
+
+<section><h2>Why <i>Dhoop</i></h2><div class="perks">
+<div class="perk"><div class="n">UV400</div><h3>Real protection</h3><p>Polarised lenses block 100% UVA/UVB — glare gone, colours stay true.</p></div>
+<div class="perk"><div class="n">7 din</div><h3>Easy exchange</h3><p>Frame doesn't suit you? Swap it within 7 days, no questions, no drama.</p></div>
+<div class="perk"><div class="n">COD</div><h3>Cash on delivery</h3><p>Pay at your door anywhere in Pakistan. Free delivery over Rs 4,999.</p></div>
+</div></section>
+
+<footer><div class="big">Dhoop<span>.</span><br>Wear it loud.</div>
+<p>Order slip copies to your clipboard — paste it on WhatsApp to confirm. Open daily 10am–10pm.</p></footer>
+
+<div class="drawer" id="drawer"><div class="panel">
+<button class="close" id="closeBag" aria-label="Close bag">✕</button><h3>Your bag</h3>
+<div id="items"></div>
+<div class="total"><span>Total</span><span id="total">Rs 0</span></div>
+<button class="order" id="orderBtn">Copy order slip</button>
+<p style="color:var(--mut);font-size:14px;line-height:1.5">Paste the slip on WhatsApp to confirm your order. Cash on delivery available.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var PRODUCTS=[
+{id:1,name:"Mirchi Pop",style:"bold",desc:"Red-white frame · yellow lens",price:2999,was:3999,img:"assets/img3.jpg",alt:"Red and white patterned sunglasses with yellow lenses on pink and blue background"},
+{id:2,name:"Neon Dusk",style:"round",desc:"Round frame · pink-blue glow",price:3499,was:4499,img:"assets/img4.jpg",alt:"Round sunglasses under pink and blue studio light with reflection"},
+{id:3,name:"Retro Funk",style:"bold",desc:"Two-tone frame · dark lens",price:2799,was:3599,img:"assets/img5.jpg",alt:"Pink and orange two-tone sunglasses on turquoise and orange background with palm shadow"},
+{id:4,name:"Classic Aviator",style:"aviator",desc:"Gold frame · green lens",price:4999,was:6499,img:"assets/img6.jpg",alt:"Gold aviator sunglasses with dark green lenses on dark reflective surface"},
+{id:5,name:"Ocean Round",style:"round",desc:"Round frame · blue lens",price:3299,was:4299,img:"assets/img2.jpg",alt:"Round sunglasses with blue lenses on blue purple and peach fabric"}];
+var bag={},grid=document.getElementById('grid');
+function rs(n){return "Rs "+n.toLocaleString('en-PK')}
+function render(f){grid.innerHTML=PRODUCTS.filter(function(p){return f==='all'||p.style===f}).map(function(p){
+return '<article class="card"><div class="ph"><img src="'+p.img+'" alt="'+p.alt+'"></div><div class="bd"><h3>'+p.name+'</h3><div class="st">'+p.desc+'</div><div class="price">'+rs(p.price)+' <s>'+rs(p.was)+'</s></div><button class="add" data-add="'+p.id+'">Add to bag</button></div></article>'}).join('')||'<p>No frames here yet.</p>'}
+render('all');
+document.getElementById('filters').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');render(b.dataset.f)});
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function syncBag(){var ids=Object.keys(bag),count=0,total=0,html='';
+ids.forEach(function(id){var p=PRODUCTS.find(function(x){return x.id==id});count+=bag[id];total+=p.price*bag[id];
+html+='<div class="row"><div><b>'+p.name+'</b><br><span style="color:var(--mut)">'+rs(p.price)+'</span></div><div class="qty"><button data-dec="'+id+'" aria-label="Decrease">−</button><b>'+bag[id]+'</b><button data-inc="'+id+'" aria-label="Increase">+</button></div></div>'});
+document.getElementById('items').innerHTML=html||'<p style="color:var(--mut)">Bag khaali hai — koi frame pasand karo.</p>';
+document.getElementById('count').textContent=count;document.getElementById('total').textContent=rs(total)}
+document.body.addEventListener('click',function(e){
+var a=e.target.closest('[data-add]'),i=e.target.closest('[data-inc]'),d=e.target.closest('[data-dec]');
+if(a){bag[a.dataset.add]=(bag[a.dataset.add]||0)+1;syncBag();toast(PRODUCTS.find(function(x){return x.id==a.dataset.add}).name+' bag me gaya ✓')}
+if(i){bag[i.dataset.inc]++;syncBag()}
+if(d){bag[d.dataset.dec]--;if(bag[d.dataset.dec]<=0)delete bag[d.dataset.dec];syncBag()}});
+syncBag();
+var drawer=document.getElementById('drawer');
+document.getElementById('openBag').onclick=function(){drawer.classList.add('open')};
+document.getElementById('closeBag').onclick=function(){drawer.classList.remove('open')};
+drawer.addEventListener('click',function(e){if(e.target===drawer)drawer.classList.remove('open')});
+document.getElementById('orderBtn').onclick=function(){var ids=Object.keys(bag);
+if(!ids.length){toast('Pehle bag me frame dalo');return}
+var lines=['DHOOP. — Order'],total=0;
+ids.forEach(function(id){var p=PRODUCTS.find(function(x){return x.id==id});lines.push(p.name+' x'+bag[id]+' — '+rs(p.price*bag[id]));total+=p.price*bag[id]});
+lines.push('Total: '+rs(total)+(total>=4999?' (free delivery)':' + delivery'));
+var txt=lines.join('\n');
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Order slip copy ho gaya — WhatsApp par paste karo')},function(){toast(txt)})}
+else toast(txt)};
+/* tint simulator */
+var tint=document.getElementById('tint'),heroImg=document.getElementById('heroImg');
+function applyTint(){var v=+tint.value;document.getElementById('tintVal').textContent=v+'%';
+heroImg.style.filter='brightness('+(1-v/130)+') saturate('+(1+v/160)+') contrast('+(1+v/300)+')'}
+tint.addEventListener('input',applyTint);applyTint();
+/* lens lab */
+var TINTS=[
+{n:'Ocean Blue',c:'#1e90ff',f:'hue-rotate(0deg) saturate(1.15)',d:'Cool contrast for bright roads and beach days.'},
+{n:'Sunset Amber',c:'#ff7a1a',f:'hue-rotate(-55deg) saturate(1.5) brightness(1.05)',d:'Warm golden view — made for evening drives.'},
+{n:'Rose Pink',c:'#ff2e7e',f:'hue-rotate(65deg) saturate(1.6)',d:'Soft pink world. Festival and photo favourite.'},
+{n:'Forest Green',c:'#0a9d6c',f:'hue-rotate(-95deg) saturate(1.3)',d:'Classic G-15 feel, easiest on the eyes all day.'},
+{n:'Midnight',c:'#241433',f:'brightness(.62) saturate(.75) contrast(1.15)',d:'Maximum shade for harsh midday dhoop.'}];
+var sw=document.getElementById('swatches');
+sw.innerHTML=TINTS.map(function(t,i){return '<button class="sw'+(i===0?' on':'')+'" data-t="'+i+'" style="background:'+t.c+'" aria-label="'+t.n+' tint"></button>'}).join('');
+sw.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;var t=TINTS[+b.dataset.t];
+document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+document.getElementById('labImg').style.filter=t.f;
+document.getElementById('tintName').textContent=t.n;document.getElementById('tintDesc').textContent=t.d});
+/* face finder */
+var QS=[
+{q:'Question 1 of 3 — Your face shape feels closest to…',o:[['Round','round'],['Square / sharp jaw','square'],['Long / oval','oval']]},
+{q:'Question 2 of 3 — Your vibe?',o:[['Classic & clean','classic'],['Loud & colourful','loud'],['Retro throwback','retro']]},
+{q:'Question 3 of 3 — Mostly worn for?',o:[['Driving','drive'],['Beach / outing','beach'],['Photos & style','photo']]}];
+var step=0,ans=[],opts=document.getElementById('opts'),qText=document.getElementById('qText'),result=document.getElementById('result');
+function showQ(){if(step>=QS.length){finish();return}qText.textContent=QS[step].q;
+opts.innerHTML=QS[step].o.map(function(o){return '<button data-v="'+o[1]+'">'+o[0]+'</button>'}).join('')}
+function finish(){opts.innerHTML='';qText.textContent='Your match is ready.';
+var pick=PRODUCTS[3];
+if(ans[1]==='loud'||ans[2]==='photo')pick=PRODUCTS[0];
+else if(ans[0]==='round')pick=PRODUCTS[2];
+else if(ans[0]==='oval'||ans[2]==='beach')pick=PRODUCTS[4];
+else if(ans[1]==='retro')pick=PRODUCTS[1];
+result.innerHTML='<b>'+pick.name+'</b><p style="line-height:1.55">'+pick.desc+' — '+rs(pick.price)+'. Ye frame tumhare face aur vibe dono par jamega.</p><button class="add" data-add="'+pick.id+'" style="max-width:280px">Add '+pick.name+' to bag</button> <button class="opts" id="again" style="background:none;border:none;box-shadow:none;color:#ffc400;font-weight:800;text-decoration:underline">Dobara try karo</button>';
+result.classList.add('show');
+document.getElementById('again').onclick=function(){step=0;ans=[];result.classList.remove('show');showQ()}}
+opts.addEventListener('click',function(e){var b=e.target.closest('[data-v]');if(!b)return;ans.push(b.dataset.v);step++;showQ()});
+showQ();
+</script></body></html>
